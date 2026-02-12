@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Lakshmi Maternity Hospital</title>
+
+<style>
+body{
+    margin: 25px;
+    font-family: Arial, sans-serif;
+        background: url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3") no-repeat center center fixed
+}
+
+
+.navbar{
+    background:#b8279f;
+    color:rgb(255, 255, 255);
+    padding:10px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.container{
+    padding:30px 30px;
+}
+
+.section{
+    background:rgb(222, 218, 226);
+    padding:25px;
+    border-radius: 12px;
+    box-shadow:  2px 6px rgba(0,0,0,0.1);
+    margin-bottom:10px;
+    border: 2px rgb(247, 109, 201);
+}
+
+h2{
+    color:#1e3c72;
+    margin-bottom:15px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    flex:1;
+    min-width:100px;
+    background:#92c5e2;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin:0;
+    color:#555;
+}
+
+.card h2{
+    margin-top:10px;
+    color:#1e3c72;
+}
+
+input,select,button{
+    width:50%;
+    padding:5px;
+    margin:5px 0;
+    border-radius:6px;
+    border:2px solid #060a09;
+    font-size:14px;
+    text-align: center;
+}
+
+button{
+    background:#1e3c72;
+    color:rgb(250, 253, 253);
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2a5298;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #0c0a0a;
+    text-align:center;
+}
+
+th{
+    background:#1e3c72;
+    color:white;
+}
+
+.status{
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+    .container{
+        padding:20px;
+        text-align: center;
+    }
+    .cards{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+🏥 Sri Lakshmi Maternity Hospital - Management System
+</div>
+
+<div class="container">
+
+<!--- Hospital Info -->
+<div class="section">
+<h2>Hospital Information</h2>
+<p><strong>Location:</strong> Kothapeta, Guntur, Andhra Pradesh</p>
+<p><strong>Departments:</strong> Cardiology, Neurology, Pediatrics, Orthopedics, Dermatology</p>
+<p><strong>Emergency Contact:</strong> +91 9876543210</p>
+<p><strong>Working Hours:</strong> 9:00 AM – 8:00 PM</p>
+</div>
+
+<!-- Dashboard -->
+<div class="section">
+<div class="cards">
+    <div class="card">
+        <h3>Total Patients</h3>
+        <h2 id="totalPatients">0</h2>
+    </div>
+    <div class="card">
+        <h3>Total Doctors</h3>
+        <h2>5</h2>
+    </div>
+    <div class="card">
+        <h3>Total Appointments</h3>
+        <h2 id="totalAppointments">0</h2>
+    </div>
+</div>
+</div>
+
+<!-- Patient Registration -->
+<div class="section">
+<h2>Patient Registration</h2>
+
+<form id="patientForm">
+<input type="text" id="patientName" placeholder="Patient Name" required>
+<input type="number" id="patientAge" placeholder="Age" required>
+
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+ <select id="doctor" required>
+            <option value="">Select Doctor</option>
+            <option>Dr. Ramesh - Cardiologist</option>
+            <option>Dr. Anjali - Neurologist</option>
+            <option>Dr. Priya - Pediatrician</option>
+            <option>Dr. Kumar - Orthopedic</option>
+            <option>Dr. Sara - Dermatologist</option>
+        </select>
+
+<input type="text" id="disease" placeholder="Problem" required>
+
+<button type="submit">Register Patient</button>
+</form>
+</div>
+
+<!-- Doctor Availability & Booking -->
+<div class="section">
+<h2>Doctor Availability</h2>
+
+<select id="doctorStatus" onchange="checkDoctor()">
+<option value="">Select</option>
+<option value="available">Available</option>
+<option value="notavailable">Not Available</option>
+</select>
+
+<p id="statusMessage" class="status"></p>
+
+<div id="bookingSection" style="display:none;">
+<h3>Book Appointment</h3>
+
+<form id="appointmentForm">
+<input type="text" id="appPatient" placeholder="Patient Name" required>
+<input type="date" id="appDate" required>
+
+<select id="appTime" required>
+<option value="">Select Time Slot</option>
+<option>09:00 AM - 10:00 AM</option>
+<option>10:00 AM - 11:00 AM</option>
+<option>11:00 AM - 12:00 PM</option>
+<option>03:00 PM - 04:00 PM</option>
+<option>04:00 PM - 05:00 PM</option>
+</select>
+
+<button type="submit">Confirm Appointment</button>
+</form>
+</div>
+</div>
+
+<!-- Appointment List -->
+<div class="section">
+<h2>Appointments</h2>
+
+<table>
+<thead>
+<tr>
+    <th>SI.NO</th>
+    <th>Patient Name</th>
+    <th>Doctor</th>
+    <th>Problem</th>
+    <th>Day</th>
+</tr>
+<tr>
+    <td>1</td>
+    <td>Anuradha</td>
+    <td>anjali</td>
+    <td>General Checkup</td>
+    <td>03-01-2026</td>
+</tr>
+</thead>
+<tbody id="appointmentTable"></tbody>
+</table>
+</div>
+
+<!-- Patient Records -->
+<div class="section">
+
+<h3>Patient Records</h3>
+
+<table border="1" width="100%" cellspacing="0" cellpadding="8">
+    <thead>
+        <tr>
+            <th>SI.NO</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone Number</th>
+            <th>Purpose</th>
+            <th>In Day</th>
+            <th>Out Day</th>
+        </tr>
+    </thead>
+
+    <tbody id="patientTable">
+        <tr>
+            <td>1</td>
+            <td>Archana</td>
+            <td>47</td>
+            <td>Female</td>
+            <td>1234</td>
+            <td>Heart Surgery</td>
+            <td>23-07-2025</td>
+            <td>01-08-2025</td>
+        </tr>
+    </tbody>
+</table>
+
+</div>
+<!-- Pharmacy Details -->
+ <div class="section">
+<h2>💊 Pharmacy Details</h2>
+<p><strong>Location:</strong> Ground Floor</p>
+<p><strong>Working Hours:</strong> 08:00 AM - 10:00 PM</p>
+<p><strong>Services:</strong> Prescription Medicines, Emergency Drugs, Insurance Billing</p>
+<p><strong>Pharmacist:</strong> Mr. Ravi Kumar (B.Pharm)</p>
+</div>
+
+</div>
+
+<script>
+let patientCount = 0;
+let appointmentCount = 0;
+
+function checkDoctor(){
+    let status = document.getElementById("doctorStatus").value;
+    let booking = document.getElementById("bookingSection");
+    let message = document.getElementById("statusMessage");
+
+    if(status === "available"){
+        booking.style.display="block";
+        message.innerText="Doctor is Available.";
+        message.style.color="green";
+    }
+    else if(status === "notavailable"){
+        booking.style.display="none";
+        message.innerText="Doctor is Not Available.";
+        message.style.color="red";
+    }
+    else{
+        booking.style.display="none";
+        message.innerText="";
+    }
+}
+
+document.getElementById("patientForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    patientCount++;
+    document.getElementById("totalPatients").innerText = patientCount;
+    alert("Patient Registered Successfully!");
+    this.reset();
+});
+
+document.getElementById("appointmentForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("appPatient").value;
+    let date = document.getElementById("appDate").value;
+    let time = document.getElementById("appTime").value;
+
+    let table = document.getElementById("appointmentTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = date;
+    row.insertCell(2).innerText = time;
+
+    appointmentCount++;
+    document.getElementById("totalAppointments").innerText = appointmentCount;
+
+    alert("Appointment Booked Successfully!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
